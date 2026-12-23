@@ -9,10 +9,13 @@ The purpose is evidence of timing. A forecast is worth testing only if it was wr
 ## The 2027 test
 
 - Forecasts issued from 1 January to 31 December 2027 (AEST, UTC+10) will be scored once, on or after 15 January 2028.
-- The models and the scoring rules were fixed in November 2026. No score is computed before the scoring date.
+- The models and the scoring rules were fixed in November 2026, with one change on 23 December 2026 (below). No score is computed before the scoring date.
+- Each run recalculates the forecast for the same day, so one day can have several `daily` values. Only the **first recorded** value for each station and day is scored; differing later copies are counted and reported.
 - Eight stations count for the test: Alphington, Box Hill, Brighton, Footscray, Geelong South, Melbourne CBD, Melton and Traralgon.
 - Four Latrobe Valley stations carry `"assumption": "k1_unverified"`, because it is not proven that their instruments still read on the same scale as before 2022. They are reported separately. Bendigo is observation only.
 - Rows issued before 1 January 2027 belong to a trial period and are not scored.
+
+**Change on 23 December 2026.** The original plan stopped the scoring if copies of the same daily forecast differed, on the assumption that this meant the log had been overwritten. In the trial period 221 of 333 station-days with several copies differed, although the log had only ever been appended to. The first-copy rule was added before the test window opened and before any 2027 outcome existed. No scores were computed to make this choice.
 
 The rules, code and models are in a private repository. Their SHA-256 values are listed here now, so that anyone can check later that the published files are the ones that were fixed.
 
@@ -20,6 +23,8 @@ The rules, code and models are in a private repository. Their SHA-256 values are
 |---|---|
 | `PREREG_SEALED_LEDGER.md` (test plan) | `53d8f4a8debc2688f4ab8fa0129b20e3edff2d2e6d8563241bf684c6145b8481` |
 | `score_sealed_ledger.py` (scoring code) | `841b366d6b65badd0ee2a581d8993b3bbc31f16f6989a5116b3f206586a65919` |
+| `AMEND2_DAILY_COPY.md` (first-copy rule) | `94b555c1cfcf4fb1c787ef2a6f62ded92b1e8e919352b89663d485bf9d4ac85c` |
+| `score_amend2.py` (runs the scoring code with that rule) | `19644fa0d424ac04e3bc92404e06ddeff46266a2c6960f6a1166aab20d14231f` |
 | `F_gio_6.joblib` (6-hour model) | `7275afa1a736808a62777477aafec98106407a11a1acd9862b86aaa78142f6b9` |
 | `F_gio_24.joblib` (24-hour model) | `da5d113947eb5ecd403d45de6b366ab71e991e33cc51f42a9ed7ca5303f3d7d3` |
 | `F_ngay.joblib` (next-day model) | `2b87286ac58ce12f12899ddb17003f0bd648cb71b1917dff7a3e8b1b571dd487` |
